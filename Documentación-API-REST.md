@@ -1,7 +1,7 @@
 
 - [Login](#login)
 - [Registrarse](#registrarse)
-- [Projectos](#proyectos)
+- [Proyectos](#proyectos)
   * [Obtener todos los proyectos](#obtener-todos-los-proyectos)
   * [Obtener un proyecto](#obtener-un-proyecto)
   * [Crear un proyecto](#crear-un-proyecto)
