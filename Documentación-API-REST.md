@@ -10,11 +10,78 @@
 
 https://ecotrust-canada.github.io/markdown-toc/
 
-https://api-das.herokuapp.com/
+# Info servidor
+
++ **Url base**: https://api-das.herokuapp.com/
++ Las operaciones correctas devuelven el código `200`
++ Las operaciones incorrectas devuelven el código `40X` siendo `X` el número que corresponda al error.
 
 # Login
 
+`GET https://api-das.herokuapp.com/api/v1/login`
+
+Cuando se hace login en el servidor este te devuelve un token. La aplicación guardará el token y lo utilizará en las peticiones posteriores.
+
+* **Usuario de prueba:** admin@admin.com
+
+* **Contraseña:** admin
+
+El login en el servidor se hace mediante `Basic Auth`. Para ello, se **añade la siguiente cabecera a la petición**:
+
+`'Authorization: Basic <CODIGO>'`
+
+El `<CODIGO>` es `email:pass` cifrados en Base64. En Java se haría así:
+
+```java
+public static String getBasicAuthCode(String email, String pass) {
+    String authString = email + ":" + pass;
+    byte[] authStringEnc = Base64.encode(authString.getBytes(), Base64.DEFAULT);
+    return new String(authStringEnc);
+}
+```
+
+**Ejemplo con curl**
+
+Si el usuario es `admin@admin.com:admi` el código será `YWRtaW5AYWRtaW4uY29tOmFkbWlu`.
+
+```bash
+curl -X GET \
+  https://api-das.herokuapp.com/api/v1/login \
+  -H 'Authorization: Basic YWRtaW5AYWRtaW4uY29tOmFkbWlu' \
+```
+
+**Ejemplo de respuesta**
+
+```json
+{
+    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiMzBjZWQyMTEtMjI5OC00N2EwLWE0OWUtYWEzM2U2OGVlOTk1IiwiZXhwIjoxNTg3OTk2NzA4fQ.r_xt9rweyFHxOUEADWOYLNL4zAAN9OBB6st-D6jbn04"
+}
+```
+
+Este token hay que guardarlo en la app.
+
+
 # Registrarse
+
+`POST https://api-das.herokuapp.com/api/v1/user`
+
+**Valores que acepta el json**
+
+```python
+{
+    'email': {'type': 'string', 'required': True, 'empty': False},
+    'password': {'type': 'string', 'required': True, 'empty': False}
+}
+```
+
+**Ejemplo con curl**
+
+```bash
+curl -X POST \
+  https://api-das.herokuapp.com/api/v1/users \
+  -H 'Content-Type: application/json' \
+  -d '{"password": "newuser", "email": "newuser"}'
+```
 
 # Projectos
 
