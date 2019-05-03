@@ -8,8 +8,6 @@
   * [Modificar un proyecto](#modificar-un-proyecto)
   * [Eliminar un proyecto](#eliminar-un-proyecto)
 
-https://ecotrust-canada.github.io/markdown-toc/
-
 # Info servidor
 
 + **Url base**: https://api-das.herokuapp.com/
@@ -58,7 +56,15 @@ curl -X GET \
 }
 ```
 
-Este token hay que guardarlo en la app.
+Este token hay que guardarlo en la app. Así por ejemplo:
+
+```java
+SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(LoginActivity.this);
+SharedPreferences.Editor edit = prefs.edit();
+String serverToken = json.getString("token");
+edit.putString("server_token", serverToken);
+edit.apply();
+```
 
 
 # Registrarse
