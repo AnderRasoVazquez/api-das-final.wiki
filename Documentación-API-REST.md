@@ -40,7 +40,7 @@ public static String getBasicAuthCode(String email, String pass) {
 
 **Ejemplo con curl**
 
-Si el usuario es `admin@admin.com:admi` el código será `YWRtaW5AYWRtaW4uY29tOmFkbWlu`.
+Si el usuario es `admin@admin.com:admin` el código será `YWRtaW5AYWRtaW4uY29tOmFkbWlu`.
 
 ```bash
 curl -X GET \
