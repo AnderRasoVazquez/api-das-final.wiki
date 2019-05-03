@@ -1,7 +1,7 @@
 
 - [Login](#login)
 - [Registrarse](#registrarse)
-- [Projectos](#projectos)
+- [Projectos](#proyectos)
   * [Obtener todos los proyectos](#obtener-todos-los-proyectos)
   * [Obtener un proyecto](#obtener-un-proyecto)
   * [Crear un proyecto](#crear-un-proyecto)
@@ -99,7 +99,7 @@ curl -X POST \
   -d '{"password": "newuser", "email": "newuser"}'
 ```
 
-# Projectos
+# Proyectos
 
 ## Obtener todos los proyectos del usuario
 
