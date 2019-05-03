@@ -91,13 +91,159 @@ curl -X POST \
 
 # Projectos
 
-## Obtener todos los proyectos
+## Obtener todos los proyectos del usuario
+
+`GET https://api-das.herokuapp.com/api/v1/projects`
+
+**Ejemplo con curl**
+
+```bash
+curl -X GET \
+  https://api-das.herokuapp.com/api/v1/projects \
+  -H 'x-access-token: <TOKEN>'
+```
+
+**Ejemplo de respuesta**
+
+```json
+{
+    "projects": [
+        {
+            "_links": {
+                "collection": "/api/v1/projects",
+                "self": "/api/v1/projects/d03d837b-383f-4756-9580-bf59a62126e0"
+            },
+            "name": "Pokemon API",
+            "project_id": "d03d837b-383f-4756-9580-bf59a62126e0",
+            "user": "30ced211-2298-47a0-a49e-aa33e68ee995"
+        },
+        {
+            "_links": {
+                "collection": "/api/v1/projects",
+                "self": "/api/v1/projects/da314fdd-12c9-440f-89b1-bc1272fc6381"
+            },
+            "name": "Otra API",
+            "project_id": "da314fdd-12c9-440f-89b1-bc1272fc6381",
+            "user": "30ced211-2298-47a0-a49e-aa33e68ee995"
+        }
+    ]
+}
+```
 
 ## Obtener un proyecto
 
+`GET https://api-das.herokuapp.com/api/v1/projects/<project-id>`
+
+**Ejemplo con curl**
+
+```bash
+curl -X GET \
+  https://api-das.herokuapp.com/api/v1/projects/d03d837b-383f-4756-9580-bf59a62126e0 \
+  -H 'x-access-token: <TOKEN>'
+```
+
+**Ejemplo de respuesta**
+
+```json
+{
+    "project": {
+        "_links": {
+            "collection": "/api/v1/projects",
+            "self": "/api/v1/projects/d03d837b-383f-4756-9580-bf59a62126e0"
+        },
+        "name": "Pokemon API",
+        "project_id": "d03d837b-383f-4756-9580-bf59a62126e0",
+        "user": "30ced211-2298-47a0-a49e-aa33e68ee995"
+    }
+}
+```
+
 ## Crear un proyecto
+
+`POST https://api-das.herokuapp.com/api/v1/projects`
+
+**Valores que acepta el json**
+
+```python
+{
+    'name': {'type': 'string', 'required': True, 'empty': False},
+}
+```
+
+**Ejemplo con curl**
+
+```bash
+curl -X POST \
+  https://api-das.herokuapp.com/api/v1/projects \
+  -H 'Content-Type: application/json' \
+  -H 'x-access-token: <TOKEN>' \
+  -d '{"name": "Proyecto"}'
+```
+
+**Ejemplo de respuesta**
+
+```json
+{
+    "message": "New project created!",
+    "project": {
+        "_links": {
+            "collection": "/api/v1/projects",
+            "self": "/api/v1/projects/64862083-44ad-412c-a099-07f420ecf95a"
+        },
+        "name": "Proyecto",
+        "project_id": "64862083-44ad-412c-a099-07f420ecf95a",
+        "user": "30ced211-2298-47a0-a49e-aa33e68ee995"
+    }
+}
+```
 
 ## Modificar un proyecto
 
+`POST https://api-das.herokuapp.com/api/v1/projects/<project-id>`
+
+**Ejemplo con curl**
+
+```bash
+curl -X POST \
+  https://api-das.herokuapp.com/api/v1/projects/64862083-44ad-412c-a099-07f420ecf95a \
+  -H 'Content-Type: application/json' \
+  -H 'x-access-token: <TOKEN>' \
+  -d '{"name": "Nombre nuevo"}'
+```
+
+**Ejemplo de respuesta**
+
+```json
+{
+    "message": "Project updated!",
+    "project": {
+        "_links": {
+            "collection": "/api/v1/projects",
+            "self": "/api/v1/projects/64862083-44ad-412c-a099-07f420ecf95a"
+        },
+        "name": "Nombre nuevo",
+        "project_id": "64862083-44ad-412c-a099-07f420ecf95a",
+        "user": "30ced211-2298-47a0-a49e-aa33e68ee995"
+    }
+}
+```
+
 ## Eliminar un proyecto
 
+`DELETE https://api-das.herokuapp.com/api/v1/projects/<project-id>`
+
+**Ejemplo con curl**
+
+```bash
+curl -X DELETE \
+  https://api-das.herokuapp.com/api/v1/projects/64862083-44ad-412c-a099-07f420ecf95a \
+  -H 'x-access-token: <TOKEN>'
+```
+
+**Ejemplo de respuesta**
+
+```json
+{
+    "message": "The project has been deleted!"
+}
+```
