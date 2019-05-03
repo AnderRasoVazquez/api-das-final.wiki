@@ -21,6 +21,8 @@ He señalado las líneas en el que se hace el login.
 + [Clase asíncrona](https://github.com/AnderRasoVazquez/android-project-manager/blob/master/app/src/main/java/com/example/projectmanager/utils/HttpRequest.java): sirve para construir una petición al servidor.
 + [Cómo usar la clase anterior en una Fachada](https://github.com/AnderRasoVazquez/android-project-manager/blob/master/app/src/main/java/com/example/projectmanager/controller/Facade.java#L59): queda muy limpio.
 + [Controlar la respuesta correcta/incorrecta en la interfaz](https://github.com/AnderRasoVazquez/android-project-manager/blob/master/app/src/main/java/com/example/projectmanager/view/login/LoginActivity.java#L93)
+  + [Interfaz respuesta correcta](https://github.com/AnderRasoVazquez/android-project-manager/blob/master/app/src/main/java/com/example/projectmanager/utils/OnConnectionSuccess.java)
+  + [Interfaz respuesta incorrecta](https://github.com/AnderRasoVazquez/android-project-manager/blob/master/app/src/main/java/com/example/projectmanager/utils/OnConnectionFailure.java)
 
 # Login
 
