@@ -14,6 +14,14 @@
 + Las operaciones correctas devuelven el código `200`
 + Las operaciones incorrectas devuelven el código `40X` siendo `X` el número que corresponda al error.
 
+# Ejemplo de un cliente en Java para API REST
+
+He señalado las líneas en el que se hace el login.
+
++ [Clase asíncrona](https://github.com/AnderRasoVazquez/android-project-manager/blob/master/app/src/main/java/com/example/projectmanager/utils/HttpRequest.java): sirve para construir una petición al servidor.
++ [Cómo usar la clase anterior en una Fachada](https://github.com/AnderRasoVazquez/android-project-manager/blob/master/app/src/main/java/com/example/projectmanager/controller/Facade.java#L59): queda muy limpio.
++ [Controlar la respuesta correcta/incorrecta en la interfaz](https://github.com/AnderRasoVazquez/android-project-manager/blob/master/app/src/main/java/com/example/projectmanager/view/login/LoginActivity.java#L93)
+
 # Login
 
 `GET https://api-das.herokuapp.com/api/v1/login`
