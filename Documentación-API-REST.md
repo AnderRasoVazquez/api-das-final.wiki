@@ -211,6 +211,7 @@ curl -X POST \
         },
         "name": "Proyecto",
         "project_id": "64862083-44ad-412c-a099-07f420ecf95a",
+        "requests": [],
         "user": "30ced211-2298-47a0-a49e-aa33e68ee995"
     }
 }
@@ -242,6 +243,7 @@ curl -X POST \
         },
         "name": "Nombre nuevo",
         "project_id": "64862083-44ad-412c-a099-07f420ecf95a",
+        "requests": [],
         "user": "30ced211-2298-47a0-a49e-aa33e68ee995"
     }
 }
