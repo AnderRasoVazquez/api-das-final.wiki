@@ -268,3 +268,106 @@ curl -X DELETE \
     "message": "The project has been deleted!"
 }
 ```
+
+# !!! En construcción desde aquí para abajo !!!
+
+# Requests
+
+## Obtener todas las requests de un proyecto
+
+``
+
+**Ejemplo con curl**
+
+```bash
+
+```
+
+**Ejemplo de respuesta**
+
+```json
+
+```
+
+## Obtener una sola request
+
+``
+
+**Ejemplo con curl**
+
+```bash
+
+```
+
+**Ejemplo de respuesta**
+
+```json
+
+```
+
+## Crear una request
+
+``
+
+**Valores que acepta el json**
+
+```python
+{
+    'name': {'type': 'string', 'required': True, 'empty': False},
+}
+```
+
+**Ejemplo con curl**
+
+```bash
+
+```
+
+**Ejemplo de respuesta**
+
+```json
+
+```
+
+## Modificar una request
+
+``
+
+**Valores que acepta el json**
+
+```python
+{
+    'name': {'type': 'string', 'required': True, 'empty': False},
+}
+```
+
+**Ejemplo con curl**
+
+```bash
+
+```
+
+**Ejemplo de respuesta**
+
+```json
+
+```
+
+
+
+## Eliminar una request
+
+``
+
+**Ejemplo con curl**
+
+```bash
+
+```
+
+**Ejemplo de respuesta**
+
+```json
+
+```
+
