@@ -273,6 +273,17 @@ curl -X DELETE \
 
 # Requests
 
+## Secuencia de las peticiones
+
+**En la interfaz de ver las REQUEST**
+
++ Un botón '+' que abre un diálogo con una caja de texto. Aquí pones el nombre que tendrá la REQUEST y al pulsar aceptar se crea en el servidor una REQUEST con ese nombre y te devuelve el 'request_id'.
++ Al pulsar sobre una REQUEST del recyclerview: se envía una petición al server para pedir todos los datos de esa REQUEST para llenar los campos del formulario de editarla.
+  + Si es la REQUEST recién creada el único dato no nulo sería el nombre. Si no, pues devuelve lo que se haya guardado de ella.
+
+**En la interfaz de editar la REQUEST**
++ Pulsar en un botón de 'guardar' recoge todos los datos y se envían al server para actualizar la petición.
+
 ## Obtener todas las requests de un proyecto
 
 ``
