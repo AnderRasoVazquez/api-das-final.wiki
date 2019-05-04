@@ -121,20 +121,25 @@ curl -X GET \
         {
             "_links": {
                 "collection": "/api/v1/projects",
-                "self": "/api/v1/projects/d03d837b-383f-4756-9580-bf59a62126e0"
+                "self": "/api/v1/projects/7d5cb349-8425-4280-bd57-934d1b7cd75b"
             },
             "name": "Pokemon API",
-            "project_id": "d03d837b-383f-4756-9580-bf59a62126e0",
-            "user": "30ced211-2298-47a0-a49e-aa33e68ee995"
+            "project_id": "7d5cb349-8425-4280-bd57-934d1b7cd75b",
+            "requests": [
+                "2246053a-c226-4b23-a6ad-272c7c08223d",
+                "827323ac-1039-44fd-b65f-1d5fd11305ed"
+            ],
+            "user": "6bca489e-a766-4cfa-870c-6b7090259e5b"
         },
         {
             "_links": {
                 "collection": "/api/v1/projects",
-                "self": "/api/v1/projects/da314fdd-12c9-440f-89b1-bc1272fc6381"
+                "self": "/api/v1/projects/8c595fb9-2a8e-4c95-9c27-1b79499e3135"
             },
             "name": "Otra API",
-            "project_id": "da314fdd-12c9-440f-89b1-bc1272fc6381",
-            "user": "30ced211-2298-47a0-a49e-aa33e68ee995"
+            "project_id": "8c595fb9-2a8e-4c95-9c27-1b79499e3135",
+            "requests": [],
+            "user": "6bca489e-a766-4cfa-870c-6b7090259e5b"
         }
     ]
 }
@@ -159,11 +164,15 @@ curl -X GET \
     "project": {
         "_links": {
             "collection": "/api/v1/projects",
-            "self": "/api/v1/projects/d03d837b-383f-4756-9580-bf59a62126e0"
+            "self": "/api/v1/projects/7d5cb349-8425-4280-bd57-934d1b7cd75b"
         },
         "name": "Pokemon API",
-        "project_id": "d03d837b-383f-4756-9580-bf59a62126e0",
-        "user": "30ced211-2298-47a0-a49e-aa33e68ee995"
+        "project_id": "7d5cb349-8425-4280-bd57-934d1b7cd75b",
+        "requests": [
+            "2246053a-c226-4b23-a6ad-272c7c08223d",
+            "827323ac-1039-44fd-b65f-1d5fd11305ed"
+        ],
+        "user": "6bca489e-a766-4cfa-870c-6b7090259e5b"
     }
 }
 ```
