@@ -1,12 +1,21 @@
 
+- [Info servidor](#info-servidor)
+- [Ejemplo de un cliente en Java para API REST](#ejemplo-de-un-cliente-en-java-para-api-rest)
 - [Login](#login)
 - [Registrarse](#registrarse)
 - [Proyectos](#proyectos)
-  * [Obtener todos los proyectos](#obtener-todos-los-proyectos)
+  * [Obtener todos los proyectos del usuario](#obtener-todos-los-proyectos-del-usuario)
   * [Obtener un proyecto](#obtener-un-proyecto)
   * [Crear un proyecto](#crear-un-proyecto)
   * [Modificar un proyecto](#modificar-un-proyecto)
   * [Eliminar un proyecto](#eliminar-un-proyecto)
+- [Requests](#requests)
+  * [Secuencia de las peticiones](#secuencia-de-las-peticiones)
+  * [Obtener todas las requests de un proyecto](#obtener-todas-las-requests-de-un-proyecto)
+  * [Obtener una sola request](#obtener-una-sola-request)
+  * [Crear una request](#crear-una-request)
+  * [Modificar una request](#modificar-una-request)
+  * [Eliminar una request](#eliminar-una-request)
 
 # Info servidor
 
@@ -183,6 +192,8 @@ curl -X GET \
 
 **Valores que acepta el json**
 
+Si se intenta crear un proyecto con un nombre que ya existe devuelve el error `409 CONFLICT`
+
 ```python
 {
     'name': {'type': 'string', 'required': True, 'empty': False},
@@ -269,8 +280,6 @@ curl -X DELETE \
 }
 ```
 
-# !!! En construcción desde aquí para abajo !!!
-
 # Requests
 
 ## Secuencia de las peticiones
@@ -286,41 +295,117 @@ curl -X DELETE \
 
 ## Obtener todas las requests de un proyecto
 
-``
+`GET https://api-das.herokuapp.com/api/v1/projects/<project-id>/requests`
 
 **Ejemplo con curl**
 
 ```bash
-
+curl -X GET \
+  https://api-das.herokuapp.com/api/v1/projects/7d5cb349-8425-4280-bd57-934d1b7cd75b/requests \
+  -H 'x-access-token: <TOKEN>'
 ```
 
 **Ejemplo de respuesta**
 
 ```json
-
+{
+    "requests": [
+        {
+            "_links": {
+                "collection": "/api/v1/projects/7d5cb349-8425-4280-bd57-934d1b7cd75b/requests",
+                "self": "/api/v1/requests/2246053a-c226-4b23-a6ad-272c7c08223d"
+            },
+            "body": "{\"key\": \"value\"}",
+            "headers": [
+                {
+                    "key": "clave",
+                    "value": "value"
+                },
+                {
+                    "key": "otra_clave",
+                    "value": "otro_value"
+                }
+            ],
+            "method": "GET",
+            "name": "Request uno",
+            "project": "7d5cb349-8425-4280-bd57-934d1b7cd75b",
+            "request_id": "2246053a-c226-4b23-a6ad-272c7c08223d",
+            "url": "http://google.com"
+        },
+        {
+            "_links": {
+                "collection": "/api/v1/projects/7d5cb349-8425-4280-bd57-934d1b7cd75b/requests",
+                "self": "/api/v1/requests/35a24f6e-a8cf-47fa-9c15-2615e3ed619a"
+            },
+            "body": "{El json a mandar}",
+            "headers": [
+                {
+                    "key": "LaClave",
+                    "value": "ElValor"
+                },
+                {
+                    "key": "OtraClave",
+                    "value": "OtroValor"
+                }
+            ],
+            "method": "POST",
+            "name": "Nuevo nombre",
+            "project": "7d5cb349-8425-4280-bd57-934d1b7cd75b",
+            "request_id": "35a24f6e-a8cf-47fa-9c15-2615e3ed619a",
+            "url": "http://google.com"
+        }
+    ]
+}
 ```
 
 ## Obtener una sola request
 
-``
+`GET https://api-das.herokuapp.com/api/v1/requests/<request-id>`
 
 **Ejemplo con curl**
 
 ```bash
-
+curl -X GET \
+  https://api-das.herokuapp.com/api/v1/requests/2246053a-c226-4b23-a6ad-272c7c08223d \
+  -H 'x-access-token: <TOKEN>'
 ```
 
 **Ejemplo de respuesta**
 
 ```json
-
+{
+    "request": {
+        "_links": {
+            "collection": "/api/v1/projects/7d5cb349-8425-4280-bd57-934d1b7cd75b/requests",
+            "self": "/api/v1/requests/2246053a-c226-4b23-a6ad-272c7c08223d"
+        },
+        "body": "{\"key\": \"value\"}",
+        "headers": [
+            {
+                "key": "clave",
+                "value": "value"
+            },
+            {
+                "key": "otra_clave",
+                "value": "otro_value"
+            }
+        ],
+        "method": "GET",
+        "name": "Request uno",
+        "project": "7d5cb349-8425-4280-bd57-934d1b7cd75b",
+        "request_id": "2246053a-c226-4b23-a6ad-272c7c08223d",
+        "url": "http://google.com"
+    }
+}
 ```
 
 ## Crear una request
 
-``
+`POST https://api-das.herokuapp.com/api/v1/projects/<project-id>/requests`
 
 **Valores que acepta el json**
+
+Si se intenta crear una request con un nombre que ya existe devuelve el error `409 CONFLICT`
 
 ```python
 {
@@ -331,54 +416,130 @@ curl -X DELETE \
 **Ejemplo con curl**
 
 ```bash
-
+curl -X POST \
+  https://api-das.herokuapp.com/api/v1/projects/7d5cb349-8425-4280-bd57-934d1b7cd75b/requests \
+  -H 'Content-Type: application/javascript' \
+  -H 'x-access-token: <TOKEN>' \
+  -d '{"name": "Nueva request"}'
 ```
 
 **Ejemplo de respuesta**
 
 ```json
-
+{
+    "message": "New request created!",
+    "request": {
+        "_links": {
+            "collection": "/api/v1/projects/7d5cb349-8425-4280-bd57-934d1b7cd75b/requests",
+            "self": "/api/v1/requests/30ee969d-3c5b-4ccb-ba7c-ad560af3ea0a"
+        },
+        "body": null,
+        "headers": [],
+        "method": null,
+        "name": "Nueva request",
+        "project": "7d5cb349-8425-4280-bd57-934d1b7cd75b",
+        "request_id": "30ee969d-3c5b-4ccb-ba7c-ad560af3ea0a",
+        "url": null
+    }
+}
 ```
 
 ## Modificar una request
 
-``
+`POST https://api-das.herokuapp.com/api/v1/requests/<request-id>`
 
 **Valores que acepta el json**
 
+En el servidor se comprueba si los datos son válidos. Si lo son, elimina todas las HEADER que tenía la petición y después por cada header que haya en el JSON crea una header nueva para esa petición. Si no hay headers en el json la request no tendrá headers.
+
 ```python
 {
-    'name': {'type': 'string', 'required': True, 'empty': False},
+    'name': {'type': 'string', 'empty': False},
+    'url': {'type': 'string', 'empty': False},
+    'body': {'type': 'string'},
+    'method': {'type': 'string', 'empty': False},
+    'headers': {'type': 'list',
+                'schema': {'type': 'dict', 'schema': {
+                                                        'key': {'type': 'string', 'empty': False},
+                                                        'value': {'type': 'string', 'empty': False},
+                                                      }
+                           }
+                }
 }
 ```
 
 **Ejemplo con curl**
 
 ```bash
-
+curl -X POST \
+  https://api-das.herokuapp.com/api/v1/requests/30ee969d-3c5b-4ccb-ba7c-ad560af3ea0a \
+  -H 'Content-Type: application/json' \
+  -H 'x-access-token: <TOKEN>' \
+  -d '{
+	"name": "Nuevo nombre",
+	"body": "{El json a mandar}",
+	"url": "http://google.com",
+	"method": "POST",
+	"headers": [
+		{
+			"key": "LaClave",
+			"value": "ElValor"
+		},
+		{
+			"key": "OtraClave",
+			"value": "OtroValor"			
+		}
+	]
+}'
 ```
 
 **Ejemplo de respuesta**
 
 ```json
-
+{
+    "message": "Request updated!",
+    "project": {
+        "_links": {
+            "collection": "/api/v1/projects/7d5cb349-8425-4280-bd57-934d1b7cd75b/requests",
+            "self": "/api/v1/requests/30ee969d-3c5b-4ccb-ba7c-ad560af3ea0a"
+        },
+        "body": "{El json a mandar}",
+        "headers": [
+            {
+                "key": "LaClave",
+                "value": "ElValor"
+            },
+            {
+                "key": "OtraClave",
+                "value": "OtroValor"
+            }
+        ],
+        "method": "POST",
+        "name": "Nuevo nombre",
+        "project": "7d5cb349-8425-4280-bd57-934d1b7cd75b",
+        "request_id": "30ee969d-3c5b-4ccb-ba7c-ad560af3ea0a",
+        "url": "http://google.com"
+    }
+}
 ```
-
-
 
 ## Eliminar una request
 
-``
+`DELTE https://api-das.herokuapp.com/api/v1/requests/<request-id>`
 
 **Ejemplo con curl**
 
 ```bash
-
+curl -X DELETE \
+  https://api-das.herokuapp.com/api/v1/requests/30ee969d-3c5b-4ccb-ba7c-ad560af3ea0a \
+  -H 'x-access-token: <TOKEN>'
 ```
 
 **Ejemplo de respuesta**
 
 ```json
-
+{
+    "message": "The request has been deleted!"
+}
 ```
 
