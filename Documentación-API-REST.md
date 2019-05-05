@@ -79,7 +79,7 @@ edit.apply();
 
 # Registrarse
 
-`POST https://api-das.herokuapp.com/api/v1/user`
+`POST https://api-das.herokuapp.com/api/v1/users`
 
 **Valores que acepta el json**
 
