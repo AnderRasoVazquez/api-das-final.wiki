@@ -450,7 +450,7 @@ curl -X POST \
 
 **Valores que acepta el json**
 
-En el servidor se comprueba si los datos son válidos. Si lo son, elimina todas las HEADER que tenía la petición y después por cada header que haya en el JSON crea una header nueva para esa petición. Si no hay headers en el json la request no tendrá headers.
+En el servidor se comprueba si los datos son válidos. Si lo son, elimina todas las HEADER que tenía la petición y después por cada header que haya en el JSON crea una header nueva para esa petición. Si no hay headers en el JSON la request no tendrá headers.
 
 ```python
 {
