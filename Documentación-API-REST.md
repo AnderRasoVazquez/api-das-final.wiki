@@ -435,7 +435,7 @@ curl -X POST \
         },
         "body": null,
         "headers": [],
-        "method": null,
+        "method": "GET",
         "name": "Nueva request",
         "project": "7d5cb349-8425-4280-bd57-934d1b7cd75b",
         "request_id": "30ee969d-3c5b-4ccb-ba7c-ad560af3ea0a",
@@ -498,7 +498,7 @@ curl -X POST \
 ```json
 {
     "message": "Request updated!",
-    "project": {
+    "request": {
         "_links": {
             "collection": "/api/v1/projects/7d5cb349-8425-4280-bd57-934d1b7cd75b/requests",
             "self": "/api/v1/requests/30ee969d-3c5b-4ccb-ba7c-ad560af3ea0a"
